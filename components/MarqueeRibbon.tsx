@@ -12,13 +12,23 @@ const defaultItems = [
 // doubled track and loops seamlessly the instant the copies line back up.
 const REPEAT = 4;
 
-export default function MarqueeRibbon({ items = defaultItems }: { items?: string[] }) {
-  const unit = Array.from({ length: REPEAT }, () => items).flat();
+export default function MarqueeRibbon({
+  items = defaultItems,
+  repeat = REPEAT,
+  secondsPerItem,
+}: {
+  items?: string[];
+  /** Copies of the list per half-track — use 1 for long lists. */
+  repeat?: number;
+  /** Fixes scroll speed by item count, so long lists don't race by. */
+  secondsPerItem?: number;
+}) {
+  const unit = Array.from({ length: repeat }, () => items).flat();
   const track = [...unit, ...unit];
 
   return (
     <div className="relative overflow-hidden border-y border-cyan/20 bg-navy-deep py-4">
-      <div className="flex w-max animate-marquee gap-8" style={{ animationDuration: `${REPEAT * 18}s` }}>
+      <div className="flex w-max animate-marquee gap-8" style={{ animationDuration: `${secondsPerItem ? unit.length * secondsPerItem : REPEAT * 18}s` }}>
         {track.map((item, i) => (
           <span key={i} className="flex items-center gap-8 font-body text-sm font-semibold uppercase tracking-[0.2em] text-white/80">
             {item}

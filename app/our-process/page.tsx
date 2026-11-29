@@ -5,7 +5,6 @@ import CTA from "@/components/CTA";
 import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
 import StickyProcess from "@/components/StickyProcess";
 import LogoWall from "@/components/LogoWall";
-import { WaveCanvas } from "@/components/ui/wave-canvas";
 
 export const metadata: Metadata = {
   title: "Our Process - Faith Property Services",
@@ -82,6 +81,19 @@ export default function OurProcessPage() {
 
       {/* How we work */}
       <section className="relative bg-cloud pt-20">
+        {/* Fixed photo, pushed for colour; its own layer so the filter doesn't touch the text. */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage: "url(/process-clipboard.jpg)",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundAttachment: "fixed",
+            filter: "saturate(1.35) contrast(1.08)",
+          }}
+        />
+        {/* Light wash keeps the navy text legible on the photo. */}
+        <div className="pointer-events-none absolute inset-0 bg-white/25" />
         <div className="container-x relative z-10">
           <Reveal className="mx-auto max-w-2xl text-center">
             <span className="eyebrow">How We Work</span>
@@ -96,8 +108,19 @@ export default function OurProcessPage() {
       </section>
 
       {/* Pillars */}
-      <section className="relative overflow-hidden bg-navy-deep/75 py-20 text-white">
-        <WaveCanvas className="absolute inset-0 h-full w-full opacity-70" />
+      <div className="relative flex aspect-[1536/1800] flex-col justify-between overflow-hidden bg-navy-deep">
+      {/* The wrapper takes the photo's own proportions (it grows past that if the content needs it), so the whole image shows. The Pillars sit at the top and Compliance at the bottom, leaving the man clear in the middle. One shared photo behind both the Pillars and Compliance sections. */}
+      <Image
+        src="/process-courtyard.jpg"
+        alt=""
+        fill
+        sizes="100vw"
+        className="pointer-events-none select-none object-cover brightness-110 saturate-[1.1]"
+        style={{ objectPosition: "center 45%" }}
+        aria-hidden="true"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-navy-deep/15" />
+      <section className="relative py-20 text-white [text-shadow:0_2px_14px_rgba(5,12,30,0.85)]">
         <div className="container-x relative z-10">
           <Reveal className="mx-auto max-w-2xl text-center">
             <span className="inline-block font-body text-sm font-semibold uppercase tracking-[0.2em] text-cyan">
@@ -106,14 +129,14 @@ export default function OurProcessPage() {
             <h2 className="mt-4 font-heading text-3xl font-semibold leading-tight sm:text-4xl">
               Quality Assurance, Supervision &amp; Staff Training
             </h2>
-            <p className="mt-5 font-body text-lg text-white/75">
+            <p className="mt-5 font-body text-lg text-white/95">
               We implement scheduled inspections and internal audits to ensure
               every task meets specification.
             </p>
           </Reveal>
           <RevealGroup className="mt-12 grid gap-8 md:grid-cols-3">
             {pillars.map((p) => (
-              <RevealItem key={p.title} className="rounded-2xl bg-white/5 p-8 ring-1 ring-white/10">
+              <RevealItem key={p.title} className="rounded-2xl border border-white/25 bg-navy-deep/20 p-8 backdrop-blur-[2px] [text-shadow:0_1px_10px_rgba(5,12,30,0.95),0_0_3px_rgba(5,12,30,0.8)]">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan/10">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                     <path d={p.icon} stroke="#3aa6b9" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
@@ -122,7 +145,7 @@ export default function OurProcessPage() {
                 <h3 className="mt-5 font-heading text-xl font-semibold">{p.title}</h3>
                 <ul className="mt-5 space-y-3">
                   {p.points.map((pt) => (
-                    <li key={pt} className="flex items-start gap-3 font-body text-sm text-white/75">
+                    <li key={pt} className="flex items-start gap-3 font-body text-sm text-white/90">
                       <span className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-cyan" />
                       {pt}
                     </li>
@@ -134,20 +157,11 @@ export default function OurProcessPage() {
         </div>
       </section>
 
+      <div className="relative">
       {/* Compliance */}
-      <section className="relative overflow-hidden py-20">
-        <Image
-          src="/fleet-vehicle.png"
-          alt="A Faith Property Services branded fleet vehicle"
-          fill
-          className="pointer-events-none select-none object-cover"
-          style={{ objectPosition: "center 40%" }}
-          sizes="100vw"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-navy-deep/80" />
-
+      <section className="relative py-20">
         <Reveal className="container-x relative">
-          <div className="relative overflow-hidden rounded-3xl bg-navy/70 shadow-2xl shadow-cyan/5 ring-1 ring-white/10 backdrop-blur-md lg:grid lg:grid-cols-2">
+          <div className="relative overflow-hidden rounded-3xl border border-white/25 bg-navy-deep/20 shadow-2xl shadow-cyan/5 backdrop-blur-[2px] [text-shadow:0_1px_10px_rgba(5,12,30,0.95),0_0_3px_rgba(5,12,30,0.8)] lg:grid lg:grid-cols-2">
             {/* Accent strip */}
             <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan via-cyan/40 to-transparent" />
 
@@ -161,7 +175,7 @@ export default function OurProcessPage() {
               <h2 className="relative mt-4 font-heading text-3xl font-semibold leading-tight sm:text-4xl">
                 Fully Compliant &amp; Audit-Ready
               </h2>
-              <p className="relative mt-4 font-body text-white/70">
+              <p className="relative mt-4 font-body text-white/90">
                 Licensed, insured, and independently accredited — so you can
                 engage us with complete confidence.
               </p>
@@ -181,7 +195,7 @@ export default function OurProcessPage() {
 
             {/* Right — official logo wall */}
             <div className="flex flex-col border-t border-white/10 p-8 sm:p-12 lg:border-l lg:border-t-0 lg:justify-center">
-              <p className="font-body text-sm font-semibold uppercase tracking-[0.18em] text-white/50">
+              <p className="font-body text-sm font-semibold uppercase tracking-[0.18em] text-white/80">
                 Accredited &amp; Insured By
               </p>
               <LogoWall count={6} />
@@ -190,7 +204,9 @@ export default function OurProcessPage() {
         </Reveal>
       </section>
 
-      <CTA light="cloud" />
+      <CTA overlay />
+      </div>
+      </div>
     </main>
   );
 }

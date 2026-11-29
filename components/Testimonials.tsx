@@ -85,12 +85,12 @@ function GoogleMark() {
 
 function ReviewCard({ r }: { r: (typeof reviews)[number] }) {
   return (
-    <figure className="flex w-[380px] shrink-0 flex-col rounded-2xl bg-white/[0.04] p-7 ring-1 ring-white/10 sm:w-[420px]">
+    <figure className="flex w-[380px] shrink-0 flex-col rounded-2xl bg-navy-deep/65 p-7 ring-1 ring-white/15 backdrop-blur-md sm:w-[420px]">
       <div className="flex items-center justify-between">
         <Stars />
         <GoogleMark />
       </div>
-      <blockquote className="mt-4 line-clamp-4 font-body text-[0.95rem] leading-relaxed text-white/75">
+      <blockquote className="mt-4 line-clamp-4 font-body text-[0.95rem] leading-relaxed text-white/90">
         {r.quote}
       </blockquote>
       <figcaption className="mt-6 flex items-center gap-3">
@@ -108,7 +108,7 @@ function ReviewCard({ r }: { r: (typeof reviews)[number] }) {
         )}
         <div>
           <div className="font-heading text-sm font-semibold text-white">{r.name}</div>
-          <div className="font-body text-xs text-white/50">{r.role}</div>
+          <div className="font-body text-xs text-white/70">{r.role}</div>
         </div>
       </figcaption>
     </figure>
@@ -128,10 +128,10 @@ export default function Testimonials() {
   const track = [...unit, ...unit];
 
   return (
-    <section className="bg-navy-deep/75 py-20">
+    <section className="relative py-20">
       <div className="container-x">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <span className="eyebrow">Testimonials</span>
+        <Reveal className="mx-auto max-w-2xl text-center [text-shadow:0_2px_14px_rgba(5,12,30,0.8)]">
+          <span className="eyebrow brightness-125">Testimonials</span>
           <h2 className="mt-4 font-heading text-3xl font-semibold leading-tight text-white sm:text-4xl">
             Honest Reviews from our Customers
           </h2>

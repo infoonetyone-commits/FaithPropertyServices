@@ -28,14 +28,14 @@ export default function LogoWall({ count = 6 }: { count?: number }) {
         <motion.div
           key={n}
           variants={item}
-          className="group flex h-28 items-center justify-center bg-white p-5 transition-colors duration-300 hover:bg-mint"
+          className="flex h-28 items-center justify-center bg-white p-2"
         >
           <Image
             src={`/certs/cert-${n}.png`}
             alt="Certification logo"
             width={184}
             height={99}
-            className="max-h-full w-auto object-contain grayscale opacity-60 transition-all duration-300 group-hover:scale-105 group-hover:grayscale-0 group-hover:opacity-100"
+            className="h-full w-auto max-w-full object-contain"
           />
         </motion.div>
       ))}

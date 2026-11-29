@@ -38,6 +38,7 @@ export default async function BlogPostPage({
         title={post.title}
         subtitle={`${formatBlogDate(post.date)} · ${post.readTime}`}
         image={post.image}
+        imagePosition={post.imagePosition}
         backLink={{ label: "All Articles", href: "/blog" }}
       />
 

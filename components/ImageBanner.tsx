@@ -56,7 +56,7 @@ export default function ImageBanner() {
           loop
           muted
           playsInline
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className="absolute inset-0 h-full w-full object-cover object-center brightness-[1.1]"
         />
       </motion.div>
 
@@ -77,14 +77,14 @@ export default function ImageBanner() {
         <RevealGroup className="flex flex-col gap-8 sm:gap-16">
           {stats.map((s) => (
             <RevealItem key={s.label} className="text-left">
-              <div style={{ textShadow: "0 2px 12px rgba(0,0,0,0.6)" }}>
+              <div style={{ textShadow: "0 2px 16px rgba(5,12,30,0.9), 0 0 5px rgba(5,12,30,0.7)" }}>
                 <div
-                  className="font-heading font-bold text-cyan"
+                  className="font-heading font-bold text-white"
                   style={{ fontSize: "clamp(3rem, 9vw, 6rem)", lineHeight: 1 }}
                 >
                   <Counter to={s.value} suffix={s.suffix} />
                 </div>
-                <p className="mt-2 font-body text-white/90" style={{ fontSize: "clamp(1.125rem, 2.5vw, 1.5rem)" }}>
+                <p className="mt-2 font-body text-white" style={{ fontSize: "clamp(1.125rem, 2.5vw, 1.5rem)" }}>
                   {s.label}
                 </p>
               </div>

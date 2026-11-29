@@ -123,7 +123,7 @@ function InFlowHeading({
   return (
     <motion.div style={{ opacity: useTransform(scrollY, (v) => (isMobile ? 1 : v > 0 ? 0 : 1)) }}>
       <motion.h1
-        className="select-none font-heading text-[16vw] font-bold leading-[0.85] tracking-tight text-cyan sm:text-[11vw] lg:text-[8vw]"
+        className="select-none font-heading text-[16vw] font-bold leading-[0.85] tracking-tight text-cyan brightness-125 sm:text-[11vw] lg:text-[8vw]"
         variants={letterContainer}
         initial="hidden"
         whileInView="show"
@@ -268,7 +268,7 @@ function DockingLetter({
 
   return (
     <motion.span
-      className="absolute left-0 top-0 select-none font-heading font-bold leading-[0.85] text-cyan"
+      className="absolute left-0 top-0 select-none font-heading font-bold leading-[0.85] text-cyan brightness-125 [text-shadow:0_2px_18px_rgba(5,12,30,0.9),0_0_5px_rgba(5,12,30,0.7)]"
       style={{ x, y, fontSize, opacity, willChange: "transform" }}
     >
       {char}
@@ -309,7 +309,7 @@ export default function DockingWordHero({
           passes pinDistance the sticky section runs out of room to stick to
           and releases, letting the next section scroll up normally. */}
       <div className="relative" style={{ height: isMobile ? "100vh" : `calc(100vh + ${pinDistance}px)` }}>
-        <section className="sticky top-0 isolate h-screen overflow-hidden bg-navy-deep/75 pb-20 pt-44 text-center lg:pb-28 lg:pt-52">
+        <section className="sticky top-0 isolate h-screen overflow-hidden bg-navy-deep/75 pb-20 pt-44 text-center lg:pb-28 lg:pt-52 [text-shadow:0_2px_18px_rgba(5,12,30,0.9),0_0_5px_rgba(5,12,30,0.7)]">
           {videoSrc ? (
             <>
               <video
@@ -324,14 +324,14 @@ export default function DockingWordHero({
                 // regardless of DOM order. A negative z-index drops this out
                 // of that normal positioned layer entirely, so it stacks
                 // behind the text instead of fully occluding it.
-                className="pointer-events-none absolute inset-0 -z-10 h-full w-full select-none object-cover object-center"
+                className="pointer-events-none absolute inset-0 -z-10 h-full w-full select-none object-cover object-center brightness-[1.25] saturate-[1.2]"
               />
               {/* Darkens the video so the heading and copy stay legible on top.
                   Plain alpha, not a blend mode — multiply barely dims bright/white
                   footage (white pixels stay ~white under multiply), which left
                   this office video's text illegible; a flat overlay darkens
                   evenly regardless of what's underneath. */}
-              <div className="pointer-events-none absolute inset-0 -z-10 bg-navy-deep/85" />
+              <div className="pointer-events-none absolute inset-0 -z-10 bg-navy-deep/30" />
             </>
           ) : (
             watermarkSrc && (
@@ -351,22 +351,22 @@ export default function DockingWordHero({
           </div>
 
           <Reveal delay={0.55} className="container-x">
-            <p className="mt-3 font-body text-sm font-semibold uppercase tracking-[0.3em] text-white sm:mt-4 sm:text-base sm:tracking-[0.4em]">
+            <p className="mt-3 font-body text-base font-semibold uppercase tracking-[0.3em] text-white sm:mt-4 sm:text-xl sm:tracking-[0.4em]">
               {eyebrow}
             </p>
           </Reveal>
 
           <Reveal delay={0.65} className="container-x">
-            <p className="mx-auto mt-8 max-w-xl font-body text-lg text-white/70">{description}</p>
+            <p className="mx-auto mt-8 max-w-2xl font-body text-xl text-white sm:text-2xl">{description}</p>
           </Reveal>
 
           {stats && (
             <Reveal delay={0.75} className="container-x">
-              <div className="mx-auto mt-10 flex max-w-xl flex-wrap justify-center gap-x-12 gap-y-8">
+              <div className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-x-12 gap-y-8">
                 {stats.map((s) => (
                   <div key={s.label}>
-                    <div className="font-heading text-4xl font-bold text-cyan">{s.value}</div>
-                    <div className="mt-1 font-body text-sm text-white/60">{s.label}</div>
+                    <div className="font-heading text-5xl font-bold text-white sm:text-6xl">{s.value}</div>
+                    <div className="mt-1 font-body text-lg text-white sm:text-xl">{s.label}</div>
                   </div>
                 ))}
               </div>

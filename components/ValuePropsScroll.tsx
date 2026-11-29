@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView, useMotionValue, useTransform } from "framer-motion";
-import { WaveCanvas } from "@/components/ui/wave-canvas";
 
 const COLLAPSED = 56; // px — size of the seed square before it grows
 const PAD = 24; // px — expanded card padding (p-6)
@@ -103,9 +102,8 @@ export default function ValuePropsScroll({ props }: { props: Prop[] }) {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-cloud py-16 sm:py-24"
+      className="relative z-10"
     >
-      <WaveCanvas className="absolute inset-0 h-full w-full opacity-70" />
       <div className="container-x relative z-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {props.map((p, i) => (
           <ScrollCard key={p.title} p={p} index={i} inView={inView} />

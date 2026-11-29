@@ -3,6 +3,8 @@ export type BlogPost = {
   title: string;
   excerpt: string;
   image: string;
+  /** CSS object-position for the photo when cropped (default: centre). */
+  imagePosition?: string;
   date: string; // ISO
   readTime: string;
   body: string[]; // paragraphs
@@ -77,7 +79,8 @@ export const blogPosts: BlogPost[] = [
     title: "Why Property Managers Choose Professional Cleaners",
     excerpt:
       "Property managers juggle enough. Here's why outsourcing cleaning to a dedicated, documented provider consistently pays off.",
-    image: "/sp-legacy.jpg",
+    image: "/blog-property-managers.jpg",
+    imagePosition: "center 32%",
     date: "2026-07-24",
     readTime: "4 min read",
     body: [
