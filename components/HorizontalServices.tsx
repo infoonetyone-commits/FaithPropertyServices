@@ -44,7 +44,7 @@ function ServicesMobile({ services }: { services: ServiceItem[] }) {
   return (
     <section className="relative overflow-hidden bg-cloud py-20">
       <Image
-        src="/services-bg-black.jpg"
+        src="/services-bg-black-2.jpg"
         alt=""
         fill
         sizes="100vw"
@@ -118,7 +118,7 @@ function ServicesDesktop({ services }: { services: ServiceItem[] }) {
     <div ref={containerRef} style={{ height: `${pages.length * 100}vh` }} className="relative">
       <div className="sticky top-0 h-screen overflow-hidden bg-cloud">
         <Image
-          src="/services-bg-black.jpg"
+          src="/services-bg-black-2.jpg"
           alt=""
           fill
           sizes="100vw"
