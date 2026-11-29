@@ -45,7 +45,14 @@ export default function Hero() {
             alt="Faith Property Services — dark, reflective cleaned floor"
             fill
             priority
-            className="object-cover object-center"
+            className="object-cover object-center max-md:hidden"
+          />
+          <Image
+            src="/hero-new-upscaled.jpeg"
+            alt="Faith Property Services — dark, reflective cleaned floor"
+            fill
+            priority
+            className="object-cover object-center md:hidden"
           />
         </div>
 
@@ -61,12 +68,12 @@ export default function Hero() {
           className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center overflow-hidden pb-4"
         >
           <p
-            className={`font-heading select-none whitespace-nowrap text-[calc(11vw*var(--wm-scale,1))] uppercase leading-[0.8] tracking-tight text-white [text-shadow:0_2px_24px_rgba(8,16,40,0.85),0_0_6px_rgba(8,16,40,0.6)] sm:text-[calc(9vw*var(--wm-scale,1))] lg:text-[calc(7vw*var(--wm-scale,1))]`}
+            className={`font-heading select-none whitespace-nowrap text-[calc(11vw*var(--wm-scale,1))] uppercase leading-[0.8] tracking-tight text-white max-md:text-white/95 [text-shadow:0_2px_24px_rgba(8,16,40,0.85),0_0_6px_rgba(8,16,40,0.6)] max-md:[text-shadow:none] sm:text-[calc(9vw*var(--wm-scale,1))] lg:text-[calc(7vw*var(--wm-scale,1))]`}
           >
             Faith
           </p>
           <span
-            className={`font-heading mt-3 text-[calc(0.875rem*var(--wm-scale,1))] font-medium uppercase tracking-[0.2em] text-white [text-shadow:0_2px_16px_rgba(8,16,40,0.9),0_0_5px_rgba(8,16,40,0.7)] sm:text-[calc(1.5rem*var(--wm-scale,1))] sm:tracking-[0.3em] lg:text-[calc(2.25rem*var(--wm-scale,1))]`}
+            className={`font-heading mt-3 text-[calc(0.875rem*var(--wm-scale,1))] font-medium uppercase tracking-[0.2em] text-white max-md:text-white/70 [text-shadow:0_2px_16px_rgba(8,16,40,0.9),0_0_5px_rgba(8,16,40,0.7)] max-md:[text-shadow:none] sm:text-[calc(1.5rem*var(--wm-scale,1))] sm:tracking-[0.3em] lg:text-[calc(2.25rem*var(--wm-scale,1))]`}
           >
             Property Services
           </span>

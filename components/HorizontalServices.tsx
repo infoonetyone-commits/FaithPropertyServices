@@ -44,16 +44,16 @@ function ServicesMobile({ services }: { services: ServiceItem[] }) {
   return (
     <section className="relative overflow-hidden bg-cloud py-20">
       <Image
-        src="/services-bg.jpg"
+        src="/services-bg-black.jpg"
         alt=""
         fill
         sizes="100vw"
-        className="pointer-events-none -scale-x-100 select-none object-cover"
+        className="pointer-events-none select-none object-cover max-md:hidden"
         style={{ objectPosition: "center 40%" }}
         aria-hidden="true"
       />
       {/* Light wash keeps the navy heading legible on the bright photo. */}
-      <div className="pointer-events-none absolute inset-0 bg-white/25" />
+      <div className="pointer-events-none absolute inset-0 bg-white/25 max-md:hidden" />
       <div className="container-x relative">
         <Reveal className="mx-auto max-w-2xl text-center">
           <span className="eyebrow">All Services</span>
@@ -118,16 +118,16 @@ function ServicesDesktop({ services }: { services: ServiceItem[] }) {
     <div ref={containerRef} style={{ height: `${pages.length * 100}vh` }} className="relative">
       <div className="sticky top-0 h-screen overflow-hidden bg-cloud">
         <Image
-          src="/services-bg.jpg"
+          src="/services-bg-black.jpg"
           alt=""
           fill
           sizes="100vw"
-          className="pointer-events-none -scale-x-100 select-none object-cover"
+          className="pointer-events-none select-none object-cover max-md:hidden"
           style={{ objectPosition: "center 40%" }}
           aria-hidden="true"
         />
         {/* Light wash keeps the navy heading legible on the bright photo. */}
-        <div className="pointer-events-none absolute inset-0 bg-white/25" />
+        <div className="pointer-events-none absolute inset-0 bg-white/25 max-md:hidden" />
 
         {/* Header — pinned above the sliding cards */}
         <div className="container-x relative z-10 pt-16">

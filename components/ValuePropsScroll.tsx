@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView, useMotionValue, useTransform } from "framer-motion";
+import PhoneWaves from "@/components/PhoneWaves";
 
 const COLLAPSED = 56; // px — size of the seed square before it grows
 const PAD = 24; // px — expanded card padding (p-6)
@@ -95,15 +96,16 @@ function ScrollCard({
   );
 }
 
-export default function ValuePropsScroll({ props }: { props: Prop[] }) {
+export default function ValuePropsScroll({ props, standalone = false }: { props: Prop[]; standalone?: boolean }) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const inView = useInView(sectionRef, { once: true, margin: "-100px" });
 
   return (
     <section
       ref={sectionRef}
-      className="relative z-10"
+      className={standalone ? "relative overflow-hidden bg-cloud py-16 sm:py-24" : "relative z-10"}
     >
+      {standalone && <PhoneWaves className="absolute inset-0 h-full w-full opacity-70" />}
       <div className="container-x relative z-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {props.map((p, i) => (
           <ScrollCard key={p.title} p={p} index={i} inView={inView} />

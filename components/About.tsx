@@ -21,23 +21,25 @@ export default function About() {
         loop
         muted
         playsInline
-        className="absolute inset-0 h-full w-full object-cover object-center brightness-[1.12] saturate-[1.3]"
+        className="absolute inset-0 h-full w-full object-cover object-center brightness-[1.12] saturate-[1.3] max-md:[filter:none]"
       />
       {/* Darkens the right side (where the copy sits) while leaving the left
           side of the photo clearer — text stays readable without a flat
           overlay hiding the whole image. */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-l from-navy-deep/70 via-navy-deep/35 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-l from-navy-deep/70 via-navy-deep/35 to-transparent max-md:from-navy-deep max-md:via-navy-deep/70" />
 
       {/* Floating value tiles sit on the video, above the copy. */}
-      <ValueProps />
+      <div className="max-md:hidden">
+        <ValueProps />
+      </div>
 
       <div className="container-x relative flex min-h-[600px] items-center sm:min-h-[720px]">
-        <Reveal className="max-w-2xl mx-auto [text-shadow:0_2px_14px_rgba(5,12,30,0.9),0_0_4px_rgba(5,12,30,0.7)]" delay={0.1}>
-          <span className="eyebrow text-base !text-cyan brightness-150">About us</span>
+        <Reveal className="max-w-2xl mx-auto [text-shadow:0_2px_14px_rgba(5,12,30,0.9),0_0_4px_rgba(5,12,30,0.7)] max-md:[text-shadow:none]" delay={0.1}>
+          <span className="eyebrow text-base !text-cyan brightness-150 max-md:brightness-100">About us</span>
           <h2 className="font-heading mt-4 text-4xl font-semibold leading-tight text-white sm:text-5xl">
             Bringing Professional Cleaning to Every Space
           </h2>
-          <p className="mt-5 font-body text-xl text-white">
+          <p className="mt-5 font-body text-xl text-white max-md:text-white/65">
             With over 13 years of experience, Faith Property Services delivers
             dependable, high-quality cleaning across commercial, industrial,
             retail, and institutional sites throughout Victoria. Our team
@@ -50,7 +52,7 @@ export default function About() {
               <li key={b.label}>
                 <Link
                   href={b.href}
-                  className="group flex h-full items-center gap-3 font-body text-lg text-white transition-colors hover:text-cyan"
+                  className="group flex h-full items-center gap-3 font-body text-lg text-white max-md:text-white/80 transition-colors hover:text-cyan"
                 >
                   <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-cyan text-navy transition-transform duration-200 group-hover:scale-110">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none">

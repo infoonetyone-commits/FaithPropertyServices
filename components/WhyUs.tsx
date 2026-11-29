@@ -1,4 +1,5 @@
 import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
+import PhoneWaves from "@/components/PhoneWaves";
 
 const items = [
   {
@@ -20,10 +21,11 @@ const items = [
 
 export default function WhyUs() {
   return (
-    <section id="process" className="relative py-20 text-white">
+    <section id="process" className="relative py-20 text-white max-md:overflow-hidden max-md:bg-navy-deep/75">
+      <PhoneWaves className="absolute inset-0 h-full w-full opacity-70" />
       <div className="container-x relative z-10">
-        <Reveal className="mx-auto max-w-2xl text-center [text-shadow:0_2px_14px_rgba(5,12,30,0.8)]">
-          <span className="inline-block font-body text-sm font-semibold uppercase tracking-[0.2em] text-cyan brightness-125">
+        <Reveal className="mx-auto max-w-2xl text-center [text-shadow:0_2px_14px_rgba(5,12,30,0.8)] max-md:[text-shadow:none]">
+          <span className="inline-block font-body text-sm font-semibold uppercase tracking-[0.2em] text-cyan brightness-125 max-md:brightness-100">
             Why Us
           </span>
           <h2 className="mt-4 font-heading text-3xl font-semibold leading-tight sm:text-4xl">
@@ -35,7 +37,7 @@ export default function WhyUs() {
           {items.map((item) => (
             <RevealItem
               key={item.title}
-              className="rounded-2xl border border-white/25 bg-navy-deep/20 p-8 backdrop-blur-[2px] [text-shadow:0_1px_10px_rgba(5,12,30,0.95),0_0_3px_rgba(5,12,30,0.8)]"
+              className="rounded-2xl border border-white/25 bg-navy-deep/55 md:bg-navy-deep/20 p-8 backdrop-blur-[2px] [text-shadow:0_1px_10px_rgba(5,12,30,0.95),0_0_3px_rgba(5,12,30,0.8)] max-md:border-white/10 max-md:bg-white/5 max-md:backdrop-blur-md max-md:[text-shadow:none]"
             >
               <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-cyan/20">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
@@ -43,7 +45,7 @@ export default function WhyUs() {
                 </svg>
               </div>
               <h3 className="mt-6 font-heading text-xl font-semibold">{item.title}</h3>
-              <p className="mt-3 font-body text-white/90">{item.text}</p>
+              <p className="mt-3 font-body text-white/90 max-md:text-white/75">{item.text}</p>
             </RevealItem>
           ))}
         </RevealGroup>

@@ -23,6 +23,6 @@ const props = [
   },
 ];
 
-export default function ValueProps() {
-  return <ValuePropsScroll props={props} />;
+export default function ValueProps({ standalone = false }: { standalone?: boolean }) {
+  return <ValuePropsScroll props={props} standalone={standalone} />;
 }
