@@ -35,6 +35,31 @@ html {
   animation: none;
 }
 
+/* iOS Safari zooms the page when a focused field has text under 16px —
+   keep form controls at 16px on phones so tapping one doesn't jolt the view. */
+@media (max-width: 767px) {
+  .form-input,
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none !important;
+  }
+}
+
 body {
   color: #ffffff;
   background: #0b1120;

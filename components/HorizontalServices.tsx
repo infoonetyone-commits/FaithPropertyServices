@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion"
 import ViewTransitionLink from "@/components/ViewTransitionLink";
 import { svcTransitionName } from "@/lib/transition";
 import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
+import SwipeDots from "@/components/SwipeDots";
 
 export type ServiceItem = {
   title: string;
@@ -48,12 +49,12 @@ function ServicesMobile({ services }: { services: ServiceItem[] }) {
         alt=""
         fill
         sizes="100vw"
-        className="pointer-events-none select-none object-cover max-md:hidden"
+        className="pointer-events-none select-none object-cover"
         style={{ objectPosition: "center 40%" }}
         aria-hidden="true"
       />
       {/* Light wash keeps the navy heading legible on the bright photo. */}
-      <div className="pointer-events-none absolute inset-0 bg-white/25 max-md:hidden" />
+      <div className="pointer-events-none absolute inset-0 bg-white/25" />
       <div className="container-x relative">
         <Reveal className="mx-auto max-w-2xl text-center">
           <span className="eyebrow">All Services</span>
@@ -62,11 +63,16 @@ function ServicesMobile({ services }: { services: ServiceItem[] }) {
           </h2>
         </Reveal>
 
-        <RevealGroup className="mt-12 flex flex-col gap-7">
+        {/* Swipeable row: one card at a time, the next peeking in. */}
+        <div
+          id="services-page-track"
+          className="-mx-5 mt-12 snap-x snap-mandatory overflow-x-auto overscroll-x-contain px-[9%] pb-6 pt-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+        <RevealGroup className="flex w-max items-stretch gap-4">
           {services.map((s) => (
             <RevealItem
               key={s.title}
-              className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-xl shadow-navy/5 ring-1 ring-navy/10"
+              className="snap-item group flex w-[82vw] max-w-[380px] shrink-0 snap-center flex-col overflow-hidden rounded-2xl bg-white shadow-xl shadow-navy/5 ring-1 ring-navy/10"
             >
               <div className="relative h-52 overflow-hidden">
                 <Image
@@ -81,7 +87,7 @@ function ServicesMobile({ services }: { services: ServiceItem[] }) {
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="font-heading text-xl font-semibold text-navy">{s.title}</h3>
-                <p className="mt-3 flex-1 font-body text-sm text-navy/65">{s.text}</p>
+                <p className="mt-3 flex-1 font-body text-base text-navy/70">{s.text}</p>
                 <div className="mt-5">
                   <ViewTransitionLink href={s.href} className="btn-primary !py-2.5 !px-6">
                     Read More
@@ -91,6 +97,8 @@ function ServicesMobile({ services }: { services: ServiceItem[] }) {
             </RevealItem>
           ))}
         </RevealGroup>
+        </div>
+        <SwipeDots targetId="services-page-track" labels={services.map((s) => s.title)} inactiveClass="bg-navy/35" />
       </div>
     </section>
   );

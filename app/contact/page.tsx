@@ -22,7 +22,7 @@ export default function ContactPage() {
   return (
     <main>
       <ContactHero />
-      <div className="max-md:hidden">
+      <div>
         <MarqueeRibbon items={contactDetails} />
       </div>
       <ContactMapSection />

@@ -1,5 +1,5 @@
 import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
-import PhoneWaves from "@/components/PhoneWaves";
+import SwipeDots from "@/components/SwipeDots";
 
 const items = [
   {
@@ -21,11 +21,10 @@ const items = [
 
 export default function WhyUs() {
   return (
-    <section id="process" className="relative py-20 text-white max-md:overflow-hidden max-md:bg-navy-deep/75">
-      <PhoneWaves className="absolute inset-0 h-full w-full opacity-70" />
+    <section id="process" className="relative py-20 text-white max-md:overflow-hidden">
       <div className="container-x relative z-10">
-        <Reveal className="mx-auto max-w-2xl text-center [text-shadow:0_2px_14px_rgba(5,12,30,0.8)] max-md:[text-shadow:none]">
-          <span className="inline-block font-body text-sm font-semibold uppercase tracking-[0.2em] text-cyan brightness-125 max-md:brightness-100">
+        <Reveal className="mx-auto max-w-2xl text-center [text-shadow:0_2px_14px_rgba(5,12,30,0.8)]">
+          <span className="inline-block font-body text-sm font-semibold uppercase tracking-[0.2em] text-cyan brightness-125">
             Why Us
           </span>
           <h2 className="mt-4 font-heading text-3xl font-semibold leading-tight sm:text-4xl">
@@ -33,11 +32,16 @@ export default function WhyUs() {
           </h2>
         </Reveal>
 
-        <RevealGroup className="mt-12 grid gap-8 md:grid-cols-3">
+        {/* Below md: a swipeable row, one card at a time with the next peeking in. md and up: the 3-column grid. */}
+        <div
+          id="why-us-track"
+          className="-mx-5 mt-12 snap-x snap-mandatory overflow-x-auto overscroll-x-contain px-[11%] pb-6 pt-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:overflow-visible md:px-0 md:pb-0 md:pt-0"
+        >
+        <RevealGroup className="flex w-max gap-4 md:grid md:w-auto md:grid-cols-3 md:gap-8">
           {items.map((item) => (
             <RevealItem
               key={item.title}
-              className="rounded-2xl border border-white/25 bg-navy-deep/55 md:bg-navy-deep/20 p-8 backdrop-blur-[2px] [text-shadow:0_1px_10px_rgba(5,12,30,0.95),0_0_3px_rgba(5,12,30,0.8)] max-md:border-white/10 max-md:bg-white/5 max-md:backdrop-blur-md max-md:[text-shadow:none]"
+              className="snap-item w-[78vw] max-w-[360px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink rounded-2xl border border-white/25 bg-navy-deep/55 md:bg-navy-deep/20 p-8 backdrop-blur-[2px] [text-shadow:0_1px_10px_rgba(5,12,30,0.95),0_0_3px_rgba(5,12,30,0.8)]"
             >
               <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-cyan/20">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
@@ -45,10 +49,12 @@ export default function WhyUs() {
                 </svg>
               </div>
               <h3 className="mt-6 font-heading text-xl font-semibold">{item.title}</h3>
-              <p className="mt-3 font-body text-white/90 max-md:text-white/75">{item.text}</p>
+              <p className="mt-3 font-body text-white/90">{item.text}</p>
             </RevealItem>
           ))}
         </RevealGroup>
+        </div>
+        <SwipeDots targetId="why-us-track" labels={items.map((i) => i.title)} hideClass="md:hidden" inactiveClass="bg-white/60" />
       </div>
     </section>
   );

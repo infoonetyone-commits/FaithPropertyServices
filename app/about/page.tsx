@@ -47,80 +47,10 @@ export default function AboutPage() {
   return (
     <main>
       <AboutHero />
-
-      {/* Phones: original layout — value tiles, map, then the photo section. */}
       <div className="md:hidden">
-      <ValuePropsScroll props={aboutProps} standalone />
-
-      {/* Commitment + pride + Experience you can trust — one shared
-          full-bleed map background sits behind all of this copy. The
-          section is locked to the map's own aspect ratio (with a mobile
-          floor) so the image runs edge to edge at full width without
-          ever being cropped top or bottom. */}
-      <section className="relative aspect-[1262/882] min-h-[640px] w-full overflow-hidden bg-navy-deep/75 sm:min-h-0">
-        <Image
-          src="/service-area-map-v2.png"
-          alt=""
-          fill
-          className="pointer-events-none select-none object-cover"
-          aria-hidden="true"
-        />
-
-        <div className="container-x relative flex h-full flex-col justify-center gap-16 py-16 [text-shadow:_0_2px_4px_rgb(0_0_0_/_80%),_0_4px_24px_rgb(0_0_0_/_90%)]">
-          <div className="mx-auto max-w-3xl text-center" style={{ marginTop: "auto" }}>
-            <Reveal>
-              <h2 className="font-heading text-3xl font-semibold text-white sm:text-4xl">
-                Experience You Can Trust
-              </h2>
-              <p className="mt-5 font-body text-lg text-white/90">
-                We proudly provide professional cleaning services across all of Victoria,
-                delivering reliable, high-quality solutions to businesses throughout
-                metropolitan Melbourne, regional Victoria and surrounding areas.
-              </p>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Intro + image — full-bleed background photo, edge to edge, with the
-          copy overlaid on top (same treatment as the homepage About section). */}
-      <section className="relative min-h-[600px] overflow-hidden bg-navy-deep/75 py-24 sm:min-h-[720px]">
-        <Image
-          src="/about-boss.png"
-          alt="Faith Property Services team meeting"
-          fill
-          className="absolute inset-0 object-cover"
-          style={{ objectPosition: "center 25%" }}
-        />
-        {/* Darkens the right side (where the copy sits) while leaving the left
-            side of the photo clearer. */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-l from-navy-deep via-navy-deep/70 to-transparent" />
-
-        <div className="container-x relative flex min-h-[600px] items-center sm:min-h-[720px]">
-          <Reveal className="mx-auto max-w-2xl" delay={0.1}>
-            <span className="eyebrow text-base">About us</span>
-            <h2 className="mt-4 font-heading text-4xl font-semibold leading-tight text-white sm:text-5xl">
-              Trusted Cleaning Experts Since 2012
-            </h2>
-            <p className="mt-5 font-body text-xl text-white/65">
-              Established experience since 2012, Faith Property Services has grown
-              into one of the most trusted names in commercial cleaning Melbourne
-              and across Victoria. With over 13 years of proven expertise, we
-              deliver high-quality, reliable, and flexible cleaning services
-              tailored to the needs of businesses, property managers, and
-              facility operators.
-            </p>
-            <p className="mt-4 font-body text-xl text-white/65">
-              Our mission is to keep your properties spotless, safe, and welcoming
-              at all times, with customised cleaning plans adapted to your
-              operational requirements.
-            </p>
-          </Reveal>
-        </div>
-      </section>
+        <ValuePropsScroll props={aboutProps} standalone />
       </div>
-
-      <div className="hidden md:block">
+<div>
       <MarqueeRibbon items={aboutTopics} />
 
       {/* Intro + image — full-bleed background photo, edge to edge, with the

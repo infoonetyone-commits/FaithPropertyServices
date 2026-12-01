@@ -87,7 +87,7 @@ export default function BulletChecklist({ items }: { items: string[] }) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="mt-4 flex items-center gap-2 font-body text-sm font-semibold text-cyan transition-colors hover:text-white"
+        className="mt-4 flex min-h-11 items-center gap-2 font-body text-sm font-semibold text-cyan transition-colors hover:text-white"
       >
         {open ? "Show less" : `Show ${rest.length} more`}
         <motion.svg

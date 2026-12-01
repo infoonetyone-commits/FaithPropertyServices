@@ -34,7 +34,8 @@ export default function Home() {
       <About />
       <Services />
       {/* One shared photo behind both sections so it flows across them. */}
-      <div className="relative overflow-hidden bg-navy-deep max-md:bg-transparent">
+      <div className="relative overflow-clip bg-navy-deep">
+        {/* Desktop: photo fills the whole (wide) section. */}
         <Image
           src="/why-us-bg.png"
           alt=""
@@ -42,7 +43,22 @@ export default function Home() {
           sizes="100vw"
           className="object-cover object-center max-md:hidden"
         />
-        <div className="absolute inset-0 bg-navy-deep/40 max-md:hidden" />
+        {/* Phones: this section is tall and narrow, so a wide photo can't fill it
+            without blowing up. A tall (9:16) version of the same photo is pinned
+            to the screen while the cards scroll over it. */}
+        <div className="pointer-events-none absolute inset-0 md:hidden" aria-hidden="true">
+          <div className="sticky top-0 h-svh overflow-hidden">
+            <Image
+              src="/why-us-bg-tall.jpg"
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover"
+              style={{ objectPosition: "47% center" }}
+            />
+          </div>
+        </div>
+        <div className="absolute inset-0 bg-navy-deep/40" />
         <WhyUs />
         <Testimonials />
       </div>

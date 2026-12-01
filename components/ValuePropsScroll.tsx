@@ -14,10 +14,12 @@ function ScrollCard({
   p,
   index,
   inView,
+  swipe,
 }: {
   p: Prop;
   index: number;
   inView: boolean;
+  swipe: boolean;
 }) {
   const cellRef = useRef<HTMLDivElement>(null);
   const [fullWidth, setFullWidth] = useState(280);
@@ -64,7 +66,7 @@ function ScrollCard({
   return (
     <div
       ref={cellRef}
-      className="relative w-full animate-float"
+      className={`relative animate-float ${swipe ? "w-[78%] shrink-0 snap-center sm:w-full sm:shrink" : "w-full"}`}
       style={{ animationDelay: `${index * 0.3}s` }}
     >
       <motion.div
@@ -98,7 +100,27 @@ function ScrollCard({
 
 export default function ValuePropsScroll({ props, standalone = false }: { props: Prop[]; standalone?: boolean }) {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const inView = useInView(sectionRef, { once: true, margin: "-100px" });
+  const [page, setPage] = useState(0);
+
+  // On phones (standalone layout) the tiles are a swipeable row instead of a
+  // tall stack; this tracks which one is centred for the dots below.
+  const onScroll = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    const card = el.firstElementChild as HTMLElement | null;
+    if (!card) return;
+    const step = card.offsetWidth + 16;
+    setPage(Math.min(props.length - 1, Math.max(0, Math.round(el.scrollLeft / step))));
+  };
+
+  const goTo = (i: number) => {
+    const el = trackRef.current;
+    const card = el?.children[i] as HTMLElement | undefined;
+    if (!el || !card) return;
+    el.scrollTo({ left: card.offsetLeft - (el.clientWidth - card.offsetWidth) / 2, behavior: "smooth" });
+  };
 
   return (
     <section
@@ -106,10 +128,37 @@ export default function ValuePropsScroll({ props, standalone = false }: { props:
       className={standalone ? "relative overflow-hidden bg-cloud py-16 sm:py-24" : "relative z-10"}
     >
       {standalone && <PhoneWaves className="absolute inset-0 h-full w-full opacity-70" />}
-      <div className="container-x relative z-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {props.map((p, i) => (
-          <ScrollCard key={p.title} p={p} index={i} inView={inView} />
-        ))}
+      <div className="container-x relative z-10">
+        <div
+          ref={trackRef}
+          onScroll={standalone ? onScroll : undefined}
+          className={
+            standalone
+              ? "-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-[11%] pb-8 pt-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-8 sm:overflow-visible sm:px-0 sm:py-0 lg:grid-cols-4"
+              : "grid gap-8 sm:grid-cols-2 lg:grid-cols-4"
+          }
+        >
+          {props.map((p, i) => (
+            <ScrollCard key={p.title} p={p} index={i} inView={inView} swipe={standalone} />
+          ))}
+        </div>
+        {standalone && (
+          <div className="mt-2 flex justify-center gap-2 sm:hidden" role="tablist" aria-label="Value propositions">
+            {props.map((p, i) => (
+              <button
+                key={p.title}
+                type="button"
+                role="tab"
+                aria-selected={page === i}
+                aria-label={p.title}
+                onClick={() => goTo(i)}
+                className="flex h-6 w-6 items-center justify-center"
+              >
+                <span className={`h-2 rounded-full bg-cyan transition-all ${page === i ? "w-6" : "w-2 opacity-30"}`} />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

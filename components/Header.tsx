@@ -27,6 +27,25 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close the mobile menu on route change, on Escape, and when the viewport
+  // grows to desktop width (so it can't be left open and invisible).
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileOpen(false);
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onMq = () => mq.matches && setMobileOpen(false);
+    window.addEventListener("keydown", onKey);
+    mq.addEventListener("change", onMq);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onMq);
+    };
+  }, [mobileOpen]);
+
   // Clicking "/" while already on "/" is a no-op for Next's router (no route
   // change), so it wouldn't otherwise scroll back to top — do it manually.
   const handleHomeClick = (e: React.MouseEvent) => {
@@ -104,9 +123,11 @@ export default function Header() {
 
           {/* Mobile toggle */}
           <button
-            className="text-white lg:hidden"
+            className="-mr-2 flex h-11 w-11 items-center justify-center text-white lg:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
           >
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
               <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -122,7 +143,8 @@ export default function Header() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-2 overflow-hidden rounded-2xl bg-navy/95 p-4 backdrop-blur lg:hidden"
+              id="mobile-menu"
+              className="mt-2 max-h-[calc(100svh-6.5rem)] overflow-y-auto overscroll-contain rounded-2xl bg-navy/95 p-4 backdrop-blur lg:hidden"
             >
               <nav className="flex flex-col gap-1">
                 {navItems.map((item) => {
@@ -131,7 +153,7 @@ export default function Header() {
                     <Link
                       key={item.label}
                       href={item.href}
-                      className={`rounded-lg px-3 py-2.5 font-body hover:bg-white/10 ${
+                      className={`rounded-lg px-3 py-3 font-body text-lg hover:bg-white/10 ${
                         isActive ? "bg-white/10 text-cyan" : "text-white/90"
                       }`}
                       onClick={(e) => {

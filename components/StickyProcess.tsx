@@ -23,10 +23,10 @@ export default function StickyProcess({ steps }: { steps: ProcessStep[] }) {
 
   return (
     <div ref={containerRef} style={{ height: `${steps.length * 100}vh` }} className="relative">
-      <div className="sticky top-0 flex h-screen items-center overflow-hidden max-md:bg-cloud">
-        <div className="container-x relative grid w-full gap-6 max-md:gap-0 lg:grid-cols-2 lg:gap-8">
+      <div className="sticky top-0 flex h-screen items-center overflow-hidden">
+        <div className="container-x relative grid w-full gap-6 lg:grid-cols-2 lg:gap-8">
           {/* Left: animated step content */}
-          <div className="flex flex-col justify-center rounded-3xl bg-white/25 p-8 shadow-xl shadow-navy/10 ring-1 ring-white/70 backdrop-blur-sm sm:p-12 max-md:rounded-none max-md:bg-transparent max-md:p-0 max-md:shadow-none max-md:ring-0 max-md:backdrop-blur-none max-md:sm:p-0">
+          <div className="flex flex-col justify-center rounded-3xl bg-white/25 p-8 shadow-xl shadow-navy/10 ring-1 ring-white/70 backdrop-blur-sm sm:p-12">
             <AnimatePresence mode="wait">
               <motion.div
                 key={active}
@@ -35,13 +35,13 @@ export default function StickyProcess({ steps }: { steps: ProcessStep[] }) {
                 exit={{ opacity: 0, y: -18 }}
                 transition={{ duration: 0.4, ease }}
               >
-                <div className="font-heading text-[4.5rem] font-bold leading-none text-cyan/40 max-md:text-cyan/20 sm:text-[8rem]">
+                <div className="font-heading text-[4.5rem] font-bold leading-none text-cyan/40 sm:text-[8rem]">
                   {String(active + 1).padStart(2, "0")}
                 </div>
                 <h3 className="mt-4 font-heading text-4xl font-semibold text-navy sm:text-5xl">
                   {steps[active].title}
                 </h3>
-                <p className="mt-6 max-w-[520px] font-body text-xl text-navy/80 max-md:text-navy/65">
+                <p className="mt-6 max-w-[520px] font-body text-xl text-navy/80">
                   {steps[active].text}
                 </p>
               </motion.div>

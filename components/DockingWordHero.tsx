@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
+import ResponsiveVideo from "@/components/ResponsiveVideo";
 import { Reveal } from "@/components/Reveal";
 import {
   DOCKED_RIGHT_MARGIN,
@@ -308,30 +309,28 @@ export default function DockingWordHero({
           whole span instead of scrolling away immediately. Once scroll
           passes pinDistance the sticky section runs out of room to stick to
           and releases, letting the next section scroll up normally. */}
-      <div className="relative" style={{ height: isMobile ? "100vh" : `calc(100vh + ${pinDistance}px)` }}>
-        <section className="sticky top-0 isolate h-screen overflow-hidden bg-navy-deep/75 pb-20 pt-44 text-center lg:pb-28 lg:pt-52 [text-shadow:0_2px_18px_rgba(5,12,30,0.9),0_0_5px_rgba(5,12,30,0.7)] max-md:[text-shadow:none]">
+      <div className="relative" style={{ height: isMobile ? "100svh" : `calc(100vh + ${pinDistance}px)` }}>
+        <section className="sticky top-0 isolate h-screen max-md:h-svh overflow-hidden bg-navy-deep/75 pb-20 pt-44 text-center lg:pb-28 lg:pt-52 [text-shadow:0_2px_18px_rgba(5,12,30,0.9),0_0_5px_rgba(5,12,30,0.7)]">
           {videoSrc ? (
             <>
-              <video
+              <ResponsiveVideo
                 src={videoSrc}
-                autoPlay
-                loop
-                muted
-                playsInline
+                mobileSrc={videoSrc.replace(/\.mp4$/, "-mobile.mp4")}
+                poster={videoSrc.replace(/\.mp4$/, "-poster.jpg")}
                 // .container-x (used by every text block below) doesn't set
                 // position:relative, so it paints as a plain static block —
                 // and positioned elements always paint above static ones,
                 // regardless of DOM order. A negative z-index drops this out
                 // of that normal positioned layer entirely, so it stacks
                 // behind the text instead of fully occluding it.
-                className="pointer-events-none absolute inset-0 -z-10 h-full w-full select-none object-cover object-center brightness-[1.25] saturate-[1.2] max-md:[filter:none]"
+                className="pointer-events-none absolute inset-0 -z-10 h-full w-full select-none object-cover object-center brightness-[1.25] saturate-[1.2]"
               />
               {/* Darkens the video so the heading and copy stay legible on top.
                   Plain alpha, not a blend mode — multiply barely dims bright/white
                   footage (white pixels stay ~white under multiply), which left
                   this office video's text illegible; a flat overlay darkens
                   evenly regardless of what's underneath. */}
-              <div className="pointer-events-none absolute inset-0 -z-10 bg-navy-deep/30 max-md:bg-navy-deep/85" />
+              <div className="pointer-events-none absolute inset-0 -z-10 bg-navy-deep/30" />
             </>
           ) : (
             watermarkSrc && (

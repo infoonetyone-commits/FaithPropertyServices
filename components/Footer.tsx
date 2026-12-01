@@ -40,12 +40,12 @@ export default function Footer() {
         {/* Quick links */}
         <div>
           <h3 className="font-heading text-base font-semibold">Quick Links</h3>
-          <ul className="mt-5 space-y-3">
+          <ul className="mt-4 space-y-1">
             {quickLinks.map((l) => (
               <li key={l.label}>
                 <Link
                   href={l.href}
-                  className="font-body text-sm text-white/65 hover:text-cyan"
+                  className="inline-block py-1.5 font-body text-sm text-white/65 hover:text-cyan"
                 >
                   {l.label}
                 </Link>
@@ -57,10 +57,10 @@ export default function Footer() {
         {/* Services */}
         <div>
           <h3 className="font-heading text-base font-semibold">Our Services</h3>
-          <ul className="mt-5 space-y-3">
+          <ul className="mt-4 space-y-1">
             {footerServices.map((s) => (
               <li key={s.label}>
-                <Link href={s.href} className="font-body text-sm text-white/65 hover:text-cyan">
+                <Link href={s.href} className="inline-block py-1.5 font-body text-sm text-white/65 hover:text-cyan">
                   {s.label}
                 </Link>
               </li>

@@ -1,4 +1,5 @@
 import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
+import ResponsiveVideo from "@/components/ResponsiveVideo";
 import ContactRequestForm from "@/components/ContactRequestForm";
 
 const MAP_SRC =
@@ -7,12 +8,10 @@ const MAP_SRC =
 export default function ContactMapSection() {
   return (
     <section className="relative overflow-hidden bg-navy-deep/75 py-20">
-      <video
+      <ResponsiveVideo
         src="/contact-video.mp4"
-        autoPlay
-        loop
-        muted
-        playsInline
+        mobileSrc="/contact-video-mobile.mp4"
+        poster="/contact-video-poster.jpg"
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
       {/* Darkens the video so the map, form, and cards stay legible on top. */}

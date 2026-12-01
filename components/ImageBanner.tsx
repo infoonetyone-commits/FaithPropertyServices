@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView, useScroll, useTransform } from "framer-motion";
+import ResponsiveVideo from "@/components/ResponsiveVideo";
 import { RevealGroup, RevealItem } from "@/components/Reveal";
 
 const stats = [
@@ -50,13 +51,11 @@ export default function ImageBanner() {
     <section ref={sectionRef} className="relative w-full overflow-hidden bg-navy-deep">
       <div className="w-full" style={{ aspectRatio: "6192 / 4128" }} />
       <motion.div className="absolute inset-x-0" style={{ top: "-6%", bottom: "-6%", y: imageY }}>
-        <video
+        <ResponsiveVideo
           src="/home-stats-video.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 h-full w-full object-cover object-center brightness-[1.1] max-md:brightness-100"
+          mobileSrc="/home-stats-video-mobile.mp4"
+          poster="/home-stats-video-poster.jpg"
+          className="absolute inset-0 h-full w-full object-cover object-center brightness-[1.1]"
         />
       </motion.div>
 

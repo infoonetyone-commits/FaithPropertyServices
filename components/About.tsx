@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
+import ResponsiveVideo from "@/components/ResponsiveVideo";
 import ValueProps from "@/components/ValueProps";
 
 const bullets = [
@@ -15,18 +16,16 @@ export default function About() {
   return (
     <section id="about" className="relative min-h-[600px] overflow-hidden bg-navy-deep/75 py-24 sm:min-h-[720px]">
       {/* Full-bleed background video, edge to edge, with the copy overlaid on top. */}
-      <video
+      <ResponsiveVideo
         src="/about-video.mp4"
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="absolute inset-0 h-full w-full object-cover object-center brightness-[1.12] saturate-[1.3] max-md:[filter:none]"
+        mobileSrc="/about-video-mobile.mp4"
+        poster="/about-video-poster.jpg"
+        className="absolute inset-0 h-full w-full object-cover object-center brightness-[1.12] saturate-[1.3]"
       />
       {/* Darkens the right side (where the copy sits) while leaving the left
           side of the photo clearer — text stays readable without a flat
           overlay hiding the whole image. */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-l from-navy-deep/70 via-navy-deep/35 to-transparent max-md:from-navy-deep max-md:via-navy-deep/70" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-l from-navy-deep/70 via-navy-deep/35 to-transparent" />
 
       {/* Floating value tiles sit on the video, above the copy. */}
       <div className="max-md:hidden">
@@ -34,12 +33,12 @@ export default function About() {
       </div>
 
       <div className="container-x relative flex min-h-[600px] items-center sm:min-h-[720px]">
-        <Reveal className="max-w-2xl mx-auto [text-shadow:0_2px_14px_rgba(5,12,30,0.9),0_0_4px_rgba(5,12,30,0.7)] max-md:[text-shadow:none]" delay={0.1}>
-          <span className="eyebrow text-base !text-cyan brightness-150 max-md:brightness-100">About us</span>
+        <Reveal className="max-w-2xl mx-auto [text-shadow:0_2px_14px_rgba(5,12,30,0.9),0_0_4px_rgba(5,12,30,0.7)]" delay={0.1}>
+          <span className="eyebrow text-base !text-cyan brightness-150">About us</span>
           <h2 className="font-heading mt-4 text-4xl font-semibold leading-tight text-white sm:text-5xl">
             Bringing Professional Cleaning to Every Space
           </h2>
-          <p className="mt-5 font-body text-xl text-white max-md:text-white/65">
+          <p className="mt-5 font-body text-xl text-white max-md:text-white/85">
             With over 13 years of experience, Faith Property Services delivers
             dependable, high-quality cleaning across commercial, industrial,
             retail, and institutional sites throughout Victoria. Our team
@@ -52,7 +51,7 @@ export default function About() {
               <li key={b.label}>
                 <Link
                   href={b.href}
-                  className="group flex h-full items-center gap-3 font-body text-lg text-white max-md:text-white/80 transition-colors hover:text-cyan"
+                  className="group flex h-full items-center gap-3 font-body text-lg text-white max-md:text-white/90 transition-colors hover:text-cyan max-md:min-h-11"
                 >
                   <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-cyan text-navy transition-transform duration-200 group-hover:scale-110">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none">

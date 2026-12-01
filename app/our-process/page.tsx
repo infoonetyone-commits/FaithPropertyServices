@@ -90,8 +90,22 @@ export default function OurProcessPage() {
             filter: "saturate(1.35) contrast(1.08)",
           }}
         />
+        {/* Phones: this section is five screens tall, so a plain cover background
+            would be stretched huge. Pin the photo to the screen instead. */}
+        <div className="pointer-events-none absolute inset-0 md:hidden" aria-hidden="true">
+          <div className="sticky top-0 h-svh overflow-hidden">
+            <div
+              className="h-full w-full bg-cover"
+              style={{
+                backgroundImage: "url(/process-clipboard.jpg)",
+                backgroundPosition: "60% center",
+                filter: "saturate(1.35) contrast(1.08)",
+              }}
+            />
+          </div>
+        </div>
         {/* Light wash keeps the navy text legible on the photo. */}
-        <div className="pointer-events-none absolute inset-0 bg-white/25 max-md:hidden" />
+        <div className="pointer-events-none absolute inset-0 bg-white/25" />
         <div className="container-x relative z-10">
           <Reveal className="mx-auto max-w-2xl text-center">
             <span className="eyebrow">How We Work</span>
@@ -104,108 +118,7 @@ export default function OurProcessPage() {
           <StickyProcess steps={steps} />
         </div>
       </section>
-
-      {/* Phones: original look — dark pillars, fleet-photo compliance, then a light call to action. */}
-      <div className="md:hidden">
-      {/* Pillars */}
-      <section className="relative overflow-hidden bg-navy-deep/75 py-20 text-white">
-        <PhoneWaves className="absolute inset-0 h-full w-full opacity-70" />
-        <div className="container-x relative z-10">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <span className="inline-block font-body text-sm font-semibold uppercase tracking-[0.2em] text-cyan">
-              Assured Quality
-            </span>
-            <h2 className="mt-4 font-heading text-3xl font-semibold leading-tight sm:text-4xl">
-              Quality Assurance, Supervision &amp; Staff Training
-            </h2>
-            <p className="mt-5 font-body text-lg text-white/75">
-              We implement scheduled inspections and internal audits to ensure
-              every task meets specification.
-            </p>
-          </Reveal>
-          <RevealGroup className="mt-12 grid gap-8 md:grid-cols-3">
-            {pillars.map((p) => (
-              <RevealItem key={p.title} className="rounded-2xl bg-white/5 p-8 ring-1 ring-white/10">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan/10">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d={p.icon} stroke="#3aa6b9" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </div>
-                <h3 className="mt-5 font-heading text-xl font-semibold">{p.title}</h3>
-                <ul className="mt-5 space-y-3">
-                  {p.points.map((pt) => (
-                    <li key={pt} className="flex items-start gap-3 font-body text-sm text-white/75">
-                      <span className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-cyan" />
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </div>
-      </section>
-
-      {/* Compliance */}
-      <section className="relative overflow-hidden py-20">
-        <Image
-          src="/fleet-vehicle.png"
-          alt="A Faith Property Services branded fleet vehicle"
-          fill
-          className="pointer-events-none select-none object-cover"
-          style={{ objectPosition: "center 40%" }}
-          sizes="100vw"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-navy-deep/80" />
-
-        <Reveal className="container-x relative">
-          <div className="relative overflow-hidden rounded-3xl bg-navy/70 shadow-2xl shadow-cyan/5 ring-1 ring-white/10 backdrop-blur-md lg:grid lg:grid-cols-2">
-            {/* Accent strip */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan via-cyan/40 to-transparent" />
-
-            {/* Left — credentials */}
-            <div className="relative overflow-hidden p-8 text-white sm:p-12">
-              <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-cyan/10 blur-2xl" />
-              <div className="pointer-events-none absolute -bottom-24 -left-12 h-56 w-56 rounded-full bg-cyan/5 blur-3xl" />
-              <span className="relative inline-block font-body text-sm font-semibold uppercase tracking-[0.2em] text-cyan">
-                Compliance &amp; Certifications
-              </span>
-              <h2 className="relative mt-4 font-heading text-3xl font-semibold leading-tight sm:text-4xl">
-                Fully Compliant &amp; Audit-Ready
-              </h2>
-              <p className="relative mt-4 font-body text-white/70">
-                Licensed, insured, and independently accredited — so you can
-                engage us with complete confidence.
-              </p>
-              <ul className="relative mt-8 space-y-4">
-                {compliance.map((c) => (
-                  <li key={c} className="flex items-start gap-3 font-body text-white/90">
-                    <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-cyan text-navy">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
-                        <path d="M5 12l4 4L19 7" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </span>
-                    {c}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Right — official logo wall */}
-            <div className="flex flex-col border-t border-white/10 p-8 sm:p-12 lg:border-l lg:border-t-0 lg:justify-center">
-              <p className="font-body text-sm font-semibold uppercase tracking-[0.18em] text-white/50">
-                Accredited &amp; Insured By
-              </p>
-              <LogoWall count={6} />
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      <CTA light="cloud" />
-      </div>
-
-      <div className="hidden md:block">
+      <div>
       {/* Pillars */}
       <div className="relative flex flex-col justify-between overflow-hidden bg-navy-deep md:aspect-[1536/1800]">
       {/* The wrapper takes the photo's own proportions (it grows past that if the content needs it), so the whole image shows. The Pillars sit at the top and Compliance at the bottom, leaving the man clear in the middle. One shared photo behind both the Pillars and Compliance sections. */}

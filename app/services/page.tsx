@@ -75,7 +75,7 @@ export default function ServicesPage() {
       <ServicesHero />
 
       {/* Running banner of every service title. */}
-      <div className="max-md:hidden">
+      <div>
         <MarqueeRibbon items={services.map((s) => s.title.toUpperCase())} />
       </div>
 
@@ -83,56 +83,36 @@ export default function ServicesPage() {
           same horizontal-scroll mechanic as OnetyOne's "Clients we've built
           for" section. */}
       <HorizontalServices services={services} />
-
-      {/* Phones: original look — side-by-side legacy section, dark call to action below. */}
-      <div className="md:hidden">
-      {/* Legacy */}
-      <section className="bg-navy-deep/75 py-20">
-        <div className="container-x grid items-center gap-12 lg:grid-cols-2">
-          <Reveal className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-2xl shadow-cyan/5 ring-1 ring-white/10">
-            <Image src="/sp-legacy-team.png" alt="The Faith Property Services team" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-deep/50 via-navy-deep/10 to-navy-deep/25" />
-          </Reveal>
-          <Reveal delay={0.1}>
-            <span className="eyebrow">Our Legacy</span>
-            <h2 className="mt-4 font-heading text-3xl font-semibold leading-tight text-white sm:text-4xl">
-              13+ Years of Trusted Excellence
-            </h2>
-            <p className="mt-5 font-body text-lg text-white/65">
-              At Faith Property Services, our reputation is built on reliability,
-              quality, and trust. Since 2012, we&rsquo;ve been delivering
-              high-standard commercial and industrial cleaning solutions across
-              offices, retail spaces, healthcare facilities, and educational
-              institutions. Our experienced team takes pride in maintaining
-              environments that are spotless, safe, and welcoming, ensuring every
-              client experiences service that goes beyond expectations.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      <CTA />
-      </div>
-
-      <div className="hidden md:block">
+      <div>
       {/* Legacy — the team photo runs full-bleed; the copy sits in a
           translucent tile across the top (over the trees) and the call to action along the bottom, so everyone's faces stay clear. */}
-      <section className="relative flex flex-col overflow-hidden bg-navy-deep sm:aspect-[8/5] sm:min-h-[700px] sm:justify-between">
-        {/* Phones: the photo is its own block above the copy so nobody's face is covered. sm+: it fills the section behind the tiles. */}
-        <div className="relative aspect-[3/2] w-full sm:absolute sm:inset-0 sm:aspect-auto">
+      <section className="relative flex flex-col overflow-hidden bg-[#77942f] sm:aspect-[8/5] sm:min-h-[700px] sm:justify-between sm:bg-navy-deep">
+        {/* Phones: a tall (9:16) version of the team photo sits behind everything, with the
+            legacy copy over the trees at the top and the call to action over the lawn at
+            the bottom (the lawn colour continues below the photo). sm+: the wide photo fills the section. */}
+        <div className="absolute inset-x-0 top-0 h-[850px] sm:inset-0 sm:h-auto">
+          <Image
+            src="/legacy-team-tall.jpg"
+            alt="The Faith Property Services team"
+            fill
+            sizes="100vw"
+            className="object-cover sm:hidden"
+            style={{ objectPosition: "49% center" }}
+          />
           <Image
             src="/legacy-team-black.jpg"
             alt="The Faith Property Services team"
             fill
             sizes="100vw"
-            className="object-cover"
+            className="object-cover max-sm:hidden"
             style={{ objectPosition: "center top" }}
           />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-b from-transparent to-[#77942f] sm:hidden" />
         </div>
-        <div className="container-x relative py-6 sm:pb-0 sm:pt-8">
+        <div className="container-x relative py-6 max-sm:min-h-[840px] sm:pb-0 sm:pt-8">
           <Reveal
             delay={0.1}
-            className="mx-auto w-full max-w-5xl rounded-2xl border border-white/25 bg-navy-deep/45 p-6 text-white backdrop-blur-[3px] [text-shadow:0_1px_10px_rgba(5,12,30,0.9)] sm:p-8"
+            className="mx-auto w-full max-w-5xl rounded-2xl border border-white/25 bg-navy-deep/45 p-5 text-white backdrop-blur-[3px] [text-shadow:0_1px_10px_rgba(5,12,30,0.9)] sm:p-8"
           >
             <div className="grid items-center gap-4 lg:grid-cols-[2fr_3fr] lg:gap-10">
               <div>
@@ -141,7 +121,7 @@ export default function ServicesPage() {
                   13+ Years of Trusted Excellence
                 </h2>
               </div>
-              <p className="font-body text-base text-white/95 sm:text-lg">
+              <p className="font-body text-[0.95rem] leading-snug text-white/95 sm:text-lg sm:leading-normal">
                 At Faith Property Services, our reputation is built on reliability,
                 quality, and trust. Since 2012, we&rsquo;ve been delivering
                 high-standard commercial and industrial cleaning solutions across
