@@ -105,6 +105,24 @@ export const blogPosts: BlogPost[] = [
       "None of this requires an aggressive cleaning schedule — it requires a consistent one, calibrated to how the space is actually used. The payoff isn't dramatic on any single day, but compounds steadily across a year in fewer sick days and a team that's simply more comfortable coming to work.",
     ],
   },
+  {
+    slug: "when-does-your-commercial-floor-need-strip-and-seal",
+    title: "When Does Your Commercial Floor Need Strip and Seal?",
+    excerpt:
+      "Scuffed, dull or sticky floors aren't always fixed by more mopping. Here's how to tell when it's time to strip the old coating and start fresh.",
+    image: "/svc/strip-seal-bg.jpg",
+    imagePosition: "58% center",
+    date: "2026-12-02",
+    readTime: "4 min read",
+    body: [
+      "Hard floors in commercial buildings take a beating. Foot traffic, trolleys, spills and daily cleaning chemicals slowly wear down the protective coating that sits on top of the surface, and once that coating is tired, no amount of mopping brings the shine back.",
+      "The first sign is usually a floor that looks dull or patchy even straight after cleaning, especially along main walkways and around entrances. Scuffs, scratches and black marks that don't lift with a normal mop are another clue, as are yellowing or discolouration in corners and edges where old layers of polish have built up unevenly.",
+      "A sticky or tacky feel underfoot is the one to take seriously. It often means residue from cleaning products and old coating has layered up, and that can trap dirt and reduce slip resistance. In places like foyers, corridors, schools and healthcare settings, that's a safety issue as well as an appearance one.",
+      "Strip and seal tackles all of this in two stages. The old coating and embedded grime are removed completely, the floor is cleaned and left to dry, and then fresh protective layers are applied. The result is an even, easy-to-maintain finish that makes everyday cleaning faster and protects the flooring underneath.",
+      "How often a floor needs it depends on the traffic it sees and how it's maintained in between. A busy retail entrance may need attention far more often than a quiet office corridor, which is why the best approach is an inspection of the actual floor rather than a fixed calendar date.",
+      "If your floors are showing any of these signs, a site inspection is the easiest way to find out where you stand. We'll look at the surface, explain what it needs and give you a clear quote, with no obligation.",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
