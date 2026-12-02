@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 export default function PageHero({
@@ -18,28 +17,14 @@ export default function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden">
-      <div className="absolute inset-0">
-        <Image
-          src={image}
-          alt=""
-          fill
-          priority
-          className="object-cover"
-          style={{
-            objectPosition: imagePosition,
-            ...(imageTransitionName ? { viewTransitionName: imageTransitionName } : {}),
-          }}
+      <div className="container-x relative flex items-center pb-12 pt-40 lg:pt-48">
+        {/* Soft feathered scrim behind the title: no visible edge, but guarantees contrast on any photo */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ background: "radial-gradient(ellipse 42% 45% at 22% 55%, rgba(6,12,32,0.6), rgba(6,12,32,0.28) 55%, transparent 100%)" }}
+          aria-hidden="true"
         />
-        {/* Lighter gradient — darker on the left for text legibility, bright on the right */}
-        <div className="absolute inset-0 bg-gradient-to-r from-navy/80 via-navy/40 to-navy/5" />
-        {/* Fades to solid navy at the bottom edge so any photo — bright or
-            dark — settles to a flat colour before the next section's
-            translucent background begins, instead of cutting hard into it. */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-navy-deep" />
-      </div>
-
-      <div className="container-x relative flex min-h-[520px] items-center py-24 pt-32 lg:min-h-[620px]">
-        <div className="max-w-2xl text-white [text-shadow:_0_2px_16px_rgb(0_0_0_/_45%)]">
+        <div className="relative w-full text-white [text-shadow:_0_2px_18px_rgb(0_0_0_/_75%),_0_0_4px_rgb(0_0_0_/_45%)]">
           {backLink && (
             <Link
               href={backLink.href}

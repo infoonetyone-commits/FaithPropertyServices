@@ -347,6 +347,54 @@ export const services: ServiceData[] = [
     ]
   },
   {
+    "slug": "commercial-cleaning/education-healthcare-cleaning",
+    "title": "Education & Healthcare Cleaning",
+    "intro": "Hygienic, compliant cleaning for schools, childcare centres, hospitals, clinics and aged care.",
+    "hero": "/svc/commercial-cleaning-hospital-cleaning-hero.jpg",
+    "image1": "/svc/commercial-cleaning-hospital-cleaning-1.jpg",
+    "image2": "/svc/commercial-cleaning-school-cleaning-1.jpg",
+    "image1Side": "R",
+    "image1Aspect": 0.56,
+    "image2Side": "L",
+    "image2Aspect": 0.56,
+    "sections": [
+      {
+        "heading": "Cleaning You Can Trust Where It Matters Most",
+        "paragraphs": [
+          "Schools, childcare centres, hospitals, medical clinics and aged care facilities all demand the highest standard of hygiene. Faith Property Services delivers tailored cleaning programs that protect the health of students, patients, staff and visitors across Melbourne and Victoria.",
+          "Every cleaner is trained in infection control, cross-contamination prevention and safe chemical handling, using eco-friendly and child-safe products suited to sensitive environments."
+        ],
+        "bullets": [
+          "Classrooms, labs, libraries and assembly halls",
+          "Patient rooms and wards, with full sanitisation of high-touch points",
+          "Treatment areas and theatres, deep cleaned with approved disinfectants",
+          "Toilets, washrooms and change areas",
+          "Waiting areas, reception zones and staff rooms",
+          "Corridors, lifts, stairwells and entrances"
+        ]
+      },
+      {
+        "heading": "Why Education & Healthcare Providers Choose Faith Property Services",
+        "paragraphs": [
+          "We work closely with principals, facility managers and administrators so cleaning schedules fit around timetables, patient care and safety requirements."
+        ],
+        "bullets": [
+          "Proven experience in school, childcare and hospital cleaning",
+          "Hospital-grade, eco-friendly and child-safe products",
+          "Fully insured, trained, uniformed and police-checked teams",
+          "Detailed quality checks and compliance reporting",
+          "Flexible scheduling, before, during or after hours, including 24/7 sites"
+        ]
+      },
+      {
+        "heading": "Safe. Compliant. Reliable.",
+        "paragraphs": [
+          "Faith Property Services is trusted across Melbourne and Victoria for dependable, high-standard cleaning in education and healthcare.\n\nContact us today for a free quote or to schedule a site inspection with our specialist team."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "commercial-cleaning/supermarket-cleaning",
     "title": "Supermarket Cleaning",
     "intro": "Consistent supermarket cleaning that maintains freshness and customer confidence.",

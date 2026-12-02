@@ -7,9 +7,7 @@ const bullets = [
   { label: "Commercial & Office Cleaning", href: "/commercial-cleaning/office-cleaning" },
   { label: "Industrial & Warehouse Cleaning", href: "/commercial-cleaning/industrial-cleaning" },
   { label: "Retail & Supermarket Cleaning", href: "/commercial-cleaning/supermarket-cleaning" },
-  // No single page covers both Education and Healthcare — links to the
-  // commercial-cleaning hub, which lists both (school + hospital cleaning).
-  { label: "Education & Healthcare Cleaning", href: "/commercial-cleaning" },
+  { label: "Education & Healthcare Cleaning", href: "/commercial-cleaning/education-healthcare-cleaning" },
 ];
 
 export default function About() {

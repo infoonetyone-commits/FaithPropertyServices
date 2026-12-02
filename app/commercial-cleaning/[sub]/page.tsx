@@ -33,5 +33,10 @@ export default async function Page({
   const { sub } = await params;
   const data = getService(`commercial-cleaning/${sub}`);
   if (!data) notFound();
-  return <ServicePage data={data} />;
+  const bgImages: Record<string, string> = {
+    "office-cleaning": "/svc/office-cleaning-bg.png",
+    "education-healthcare-cleaning": "/svc/education-healthcare-bg.png",
+  };
+  const bgImage = bgImages[sub];
+  return <ServicePage data={data} bgImage={bgImage} />;
 }

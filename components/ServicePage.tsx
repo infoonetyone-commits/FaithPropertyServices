@@ -1,13 +1,12 @@
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import CTA from "@/components/CTA";
-import ParallaxImage from "@/components/ParallaxImage";
 import AccentBar from "@/components/AccentBar";
 import BulletChecklist from "@/components/BulletChecklist";
 import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
 import ViewTransitionSignal from "@/components/ViewTransitionSignal";
 import { svcTransitionName } from "@/lib/transition";
-import { getService, type ServiceData, type ServiceSection, type Side } from "@/lib/services-data";
+import { getService, type ServiceData, type ServiceSection } from "@/lib/services-data";
 
 function SectionBody({ section }: { section: ServiceSection }) {
   return (
@@ -15,13 +14,13 @@ function SectionBody({ section }: { section: ServiceSection }) {
       {section.heading && (
         <>
           <AccentBar />
-          <h2 className="font-heading text-2xl font-semibold leading-tight text-white sm:text-3xl">
+          <h2 className="bg-gradient-to-r from-white via-white to-[#7fe3f2] bg-clip-text font-heading text-3xl font-semibold leading-tight text-transparent sm:text-4xl lg:text-5xl [text-shadow:none]">
             {section.heading}
           </h2>
         </>
       )}
       {section.paragraphs?.map((p, i) => (
-        <p key={i} className="mt-4 whitespace-pre-line font-body text-lg text-white/65">
+        <p key={i} className="mt-4 whitespace-pre-line font-body text-lg text-white sm:text-xl">
           {p}
         </p>
       ))}
@@ -30,34 +29,10 @@ function SectionBody({ section }: { section: ServiceSection }) {
   );
 }
 
-/** A two-column row that places the image on the correct side, using the real aspect ratio. */
-function ImageTextRow({
-  src,
-  aspect,
-  side,
-  alt,
-  children,
-}: {
-  src: string;
-  aspect: number;
-  side: Side;
-  alt: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="container-x relative grid items-center gap-12 lg:grid-cols-2">
-      <Reveal className={side === "R" ? "lg:order-1" : "lg:order-2"}>{children}</Reveal>
-      <Reveal delay={0.1} className={side === "R" ? "lg:order-2" : "lg:order-1"}>
-        <ParallaxImage src={src} alt={alt} aspect={aspect} />
-      </Reveal>
-    </div>
-  );
-}
-
 /** Supporting photo strip — 2-3 images breaking up the text-heavy stacked sections. */
 function Gallery({ images }: { images: { src: string; alt: string }[] }) {
   return (
-    <section className="bg-navy-deep/75 pb-20">
+    <section className="pb-20">
       <RevealGroup
         className={`container-x mx-auto grid gap-6 ${images.length >= 3 ? "sm:grid-cols-3" : "max-w-2xl sm:grid-cols-2"}`}
       >
@@ -89,6 +64,7 @@ export default function ServicePage({
   gallery2,
   gallery2After = 2,
   beforeCTA,
+  bgImage,
 }: {
   data: ServiceData;
   hero?: React.ReactNode;
@@ -99,6 +75,8 @@ export default function ServicePage({
   gallery2After?: number;
   /** Extra content (e.g. testimonials) slotted in right before the closing CTA. */
   beforeCTA?: React.ReactNode;
+  /** Overrides the page-wide background photo (defaults to the service hero image). */
+  bgImage?: string;
 }) {
   const [first, second, ...rest] = data.sections;
   const restBeforeGallery2 = gallery2 && gallery2.length > 0 ? rest.slice(0, gallery2After) : rest;
@@ -113,8 +91,20 @@ export default function ServicePage({
     : { label: "All Services", href: "/services" };
 
   return (
-    <main>
+    <main className="[&_h1]:[text-shadow:0_2px_14px_rgb(0_0_0/70%)] [&_p]:[text-shadow:0_1px_8px_rgb(0_0_0/70%)]">
       <ViewTransitionSignal />
+      {/* Page-wide photo background (replaces the ambient glow on these pages).
+          Fixed + -z-10 paints over SiteBackground's blobs, which are earlier in the DOM. */}
+      <div className="pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
+        <Image
+          src={bgImage ?? data.hero ?? data.image1 ?? "/hero.jpg"}
+          alt=""
+          fill
+          className={`object-cover ${bgImage ? "" : "brightness-[1.0] saturate-[1.05]"}`}
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-navy-deep/10" />
+      </div>
       {hero ?? (
         <PageHero
           title={data.title}
@@ -125,67 +115,46 @@ export default function ServicePage({
         />
       )}
 
-      {/* First section — image on its real side */}
-      <section className="relative bg-navy-deep/75 py-20">
-        {/* Softens the seam where PageHero's opaque photo meets this
-            section's translucent (glow-showing) background. Same fix as
-            the homepage's Hero → Stats transition. */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-navy-deep via-navy-deep/70 via-30% to-transparent" />
-        {first && data.image1 ? (
-          <ImageTextRow src={data.image1} aspect={data.image1Aspect} side={data.image1Side} alt={data.title}>
-            <SectionBody section={first} />
-          </ImageTextRow>
-        ) : (
-          first && (
-            <Reveal className="container-x relative mx-auto max-w-3xl">
-              <SectionBody section={first} />
-            </Reveal>
-          )
-        )}
+      {/* First two sections — text only, on a frosted panel so it reads over the photo background */}
+      <section className="relative py-20">
+        <div className="container-x">
+          <RevealGroup className="w-full space-y-14 rounded-3xl bg-slate-900/35 p-5 shadow-2xl ring-1 ring-white/10 backdrop-blur-lg sm:p-8 lg:p-12">
+            {[first, second].filter(Boolean).map((sec, i) => (
+              <RevealItem key={i}>
+                <SectionBody section={sec!} />
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </div>
       </section>
-
-      {/* Second section — image on its real side */}
-      {second && (
-        <section className="bg-navy-deep/75 py-20">
-          {data.image2 ? (
-            <ImageTextRow src={data.image2} aspect={data.image2Aspect} side={data.image2Side} alt={data.title}>
-              <SectionBody section={second} />
-            </ImageTextRow>
-          ) : (
-            <Reveal className="container-x mx-auto max-w-4xl">
-              <SectionBody section={second} />
-            </Reveal>
-          )}
-        </section>
-      )}
 
       {gallery && gallery.length > 0 && <Gallery images={gallery} />}
 
       {/* Remaining sections — stacked, with an optional second photo strip
           breaking up the run partway through. */}
       {restBeforeGallery2.length > 0 && (
-        <section className="bg-navy-deep/75 py-20">
-          <RevealGroup className="container-x mx-auto max-w-4xl space-y-12">
+        <section className="py-20">
+          <div className="container-x"><RevealGroup className="w-full space-y-12 rounded-3xl bg-slate-900/35 p-5 shadow-2xl ring-1 ring-white/10 backdrop-blur-lg sm:p-8 lg:p-12">
             {restBeforeGallery2.map((s, i) => (
               <RevealItem key={i}>
                 <SectionBody section={s} />
               </RevealItem>
             ))}
-          </RevealGroup>
+          </RevealGroup></div>
         </section>
       )}
 
       {gallery2 && gallery2.length > 0 && <Gallery images={gallery2} />}
 
       {restAfterGallery2.length > 0 && (
-        <section className="bg-navy-deep/75 py-20">
-          <RevealGroup className="container-x mx-auto max-w-4xl space-y-12">
+        <section className="py-20">
+          <div className="container-x"><RevealGroup className="w-full space-y-12 rounded-3xl bg-slate-900/35 p-5 shadow-2xl ring-1 ring-white/10 backdrop-blur-lg sm:p-8 lg:p-12">
             {restAfterGallery2.map((s, i) => (
               <RevealItem key={i}>
                 <SectionBody section={s} />
               </RevealItem>
             ))}
-          </RevealGroup>
+          </RevealGroup></div>
         </section>
       )}
 

@@ -30,7 +30,7 @@ const services = [
     badge: "Healthcare",
     text: "Hygienic cleaning for hospitals, clinics, and schools with strict safety and sanitation standards.",
     img: "/service-healthcare.jpg",
-    href: "/commercial-cleaning/hospital-cleaning",
+    href: "/commercial-cleaning/education-healthcare-cleaning",
   },
 ];
 
