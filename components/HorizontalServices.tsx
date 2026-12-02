@@ -11,6 +11,8 @@ import SwipeDots from "@/components/SwipeDots";
 export type ServiceItem = {
   title: string;
   img: string;
+  /** CSS object-position for the card photo (defaults to centre). */
+  imgPosition?: string;
   href: string;
   text: string;
 };
@@ -81,7 +83,7 @@ function ServicesMobile({ services }: { services: ServiceItem[] }) {
                   fill
                   className="object-cover"
                   sizes="100vw"
-                  style={{ viewTransitionName: svcTransitionName(s.href.replace(/^\//, "")) }}
+                  style={{ objectPosition: s.imgPosition, viewTransitionName: svcTransitionName(s.href.replace(/^\//, "")) }}
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-deep/50 via-navy-deep/10 to-navy-deep/25" />
               </div>
@@ -184,7 +186,7 @@ function ServicesDesktop({ services }: { services: ServiceItem[] }) {
                         fill
                         className="object-cover"
                         sizes="(max-width: 640px) 100vw, 40vw"
-                        style={{ viewTransitionName: svcTransitionName(s.href.replace(/^\//, "")) }}
+                        style={{ objectPosition: s.imgPosition, viewTransitionName: svcTransitionName(s.href.replace(/^\//, "")) }}
                       />
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-deep/50 via-navy-deep/10 to-navy-deep/25" />
                     </div>

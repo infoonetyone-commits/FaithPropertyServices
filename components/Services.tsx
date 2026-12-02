@@ -15,7 +15,7 @@ const services = [
     title: "Commercial Cleaning",
     badge: "Commercial",
     text: "Customised cleaning for offices, retail spaces, and facilities, keeping every area spotless and business-ready.",
-    img: "/service-commercial.jpg",
+    img: "/service-commercial-new.jpg",
     href: "/commercial-cleaning",
   },
   {

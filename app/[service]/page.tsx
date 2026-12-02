@@ -38,5 +38,14 @@ export default async function Page({
   const { service } = await params;
   const data = getService(service);
   if (!data) notFound();
-  return <ServicePage data={data} />;
+  // Per-page background photos (others fall back to their hero image).
+  const bgImages: Record<string, string> = {
+    "warehouse-cleaning": "/svc/warehouse-cleaning-hero.png", // same photo as its homepage tile
+    "home-domestic-cleaning-services": "/svc/home-domestic-bg.png",
+    "steam-cleaning": "/svc/steam-cleaning-bg.jpg",
+    "strip-seal": "/svc/strip-seal-bg.jpg",
+    "after-builders-cleaning": "/sp-afterbuilders.jpg", // same photo as its Services tile
+  };
+  const bgImage = bgImages[service];
+  return <ServicePage data={data} bgImage={bgImage} />;
 }

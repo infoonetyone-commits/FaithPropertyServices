@@ -35,7 +35,8 @@ export default async function Page({
   if (!data) notFound();
   const bgImages: Record<string, string> = {
     "office-cleaning": "/svc/office-cleaning-bg.png",
-    "education-healthcare-cleaning": "/svc/education-healthcare-bg.png",
+    "education-healthcare-cleaning": "/service-healthcare.jpg",
+    "industrial-cleaning": "/service-industrial-briefing.png",
   };
   const bgImage = bgImages[sub];
   return <ServicePage data={data} bgImage={bgImage} />;

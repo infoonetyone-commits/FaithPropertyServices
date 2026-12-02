@@ -15,5 +15,5 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function Page() {
   const data = getService("commercial-cleaning");
   if (!data) notFound();
-  return <ServicePage data={data} />;
+  return <ServicePage data={data} bgImage="/service-commercial-new.jpg" />;
 }
