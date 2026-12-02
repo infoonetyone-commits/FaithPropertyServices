@@ -15,8 +15,7 @@ export const metadata: Metadata = {
 const services = [
   {
     title: "Warehouse Cleaning",
-    img: "/svc/warehouse-cleaning-hero.png",
-    imgPosition: "12% center",
+    img: "/svc/warehouse-cleaning-new.jpg",
     href: "/warehouse-cleaning",
     text: "Faith Property Services keeps large-scale warehouses and distribution centres clean, safe, and compliant. From floor scrubbing between racking aisles to loading bays, mezzanines, and staff amenities, our team works around your operating hours to minimise disruption to dispatch and receiving.",
   },
@@ -28,7 +27,7 @@ const services = [
   },
   {
     title: "Home & Domestic Cleaning",
-    img: "/svc/home-domestic-bg.png",
+    img: "/svc/home-domestic-bg.jpg",
     imgPosition: "58% center",
     href: "/home-domestic-cleaning-services",
     text: "At Faith Property Services, we provide reliable home and domestic cleaning services tailored to houses, apartments, units, and residential properties across Melbourne and Victoria. Whether you need regular household cleaning, a one-off deep clean, or assistance with everyday home upkeep, our experienced team delivers professional cleaning services with care and attention to detail.",

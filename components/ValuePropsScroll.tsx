@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView, useMotionValue, useTransform } from "framer-motion";
-import PhoneWaves from "@/components/PhoneWaves";
 
 const COLLAPSED = 56; // px — size of the seed square before it grows
 const PAD = 24; // px — expanded card padding (p-6)
@@ -127,7 +126,6 @@ export default function ValuePropsScroll({ props, standalone = false }: { props:
       ref={sectionRef}
       className={standalone ? "relative overflow-hidden bg-cloud py-16 sm:py-24" : "relative z-10"}
     >
-      {standalone && <PhoneWaves className="absolute inset-0 h-full w-full opacity-70" />}
       <div className="container-x relative z-10">
         <div
           ref={trackRef}

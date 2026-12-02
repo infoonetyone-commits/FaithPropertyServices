@@ -118,7 +118,7 @@ export default function ServicePage({
       {/* First two sections — text only, on a frosted panel so it reads over the photo background */}
       <section className="relative py-20">
         <div className="container-x">
-          <RevealGroup className="w-full space-y-14 rounded-3xl bg-slate-900/35 p-5 shadow-2xl ring-1 ring-white/10 backdrop-blur-lg sm:p-8 lg:p-12">
+          <RevealGroup className="w-full space-y-14 rounded-3xl bg-slate-900/50 p-5 shadow-2xl ring-1 ring-white/10 sm:bg-slate-900/35 sm:p-8 sm:backdrop-blur-lg lg:p-12">
             {[first, second].filter(Boolean).map((sec, i) => (
               <RevealItem key={i}>
                 <SectionBody section={sec!} />
@@ -134,7 +134,7 @@ export default function ServicePage({
           breaking up the run partway through. */}
       {restBeforeGallery2.length > 0 && (
         <section className="py-20">
-          <div className="container-x"><RevealGroup className="w-full space-y-12 rounded-3xl bg-slate-900/35 p-5 shadow-2xl ring-1 ring-white/10 backdrop-blur-lg sm:p-8 lg:p-12">
+          <div className="container-x"><RevealGroup className="w-full space-y-12 rounded-3xl bg-slate-900/50 p-5 shadow-2xl ring-1 ring-white/10 sm:bg-slate-900/35 sm:p-8 sm:backdrop-blur-lg lg:p-12">
             {restBeforeGallery2.map((s, i) => (
               <RevealItem key={i}>
                 <SectionBody section={s} />
@@ -148,7 +148,7 @@ export default function ServicePage({
 
       {restAfterGallery2.length > 0 && (
         <section className="py-20">
-          <div className="container-x"><RevealGroup className="w-full space-y-12 rounded-3xl bg-slate-900/35 p-5 shadow-2xl ring-1 ring-white/10 backdrop-blur-lg sm:p-8 lg:p-12">
+          <div className="container-x"><RevealGroup className="w-full space-y-12 rounded-3xl bg-slate-900/50 p-5 shadow-2xl ring-1 ring-white/10 sm:bg-slate-900/35 sm:p-8 sm:backdrop-blur-lg lg:p-12">
             {restAfterGallery2.map((s, i) => (
               <RevealItem key={i}>
                 <SectionBody section={s} />

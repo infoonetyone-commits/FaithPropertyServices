@@ -8,7 +8,7 @@ const services = [
     title: "Warehouse Cleaning",
     badge: "Warehouse",
     text: "Floor scrubbing, racking, loading bays, and amenities kept spotless and compliant without disrupting dispatch.",
-    img: "/svc/warehouse-cleaning-hero.png",
+    img: "/svc/warehouse-cleaning-new.jpg",
     href: "/warehouse-cleaning",
   },
   {
@@ -22,7 +22,7 @@ const services = [
     title: "Industrial Cleaning",
     badge: "Industrial",
     text: "Safe, efficient cleaning for warehouses, factories, and production sites, ensuring compliance and productivity.",
-    img: "/service-industrial-briefing.png",
+    img: "/service-industrial-briefing.jpg",
     href: "/commercial-cleaning/industrial-cleaning",
   },
   {

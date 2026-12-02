@@ -38,7 +38,7 @@ function Tile({ text, index, className = "" }: { text: string; index: number; cl
     >
       <div
         onMouseMove={onMove}
-        className="relative flex h-full min-h-[120px] flex-col overflow-hidden rounded-[15px] bg-slate-950/35 p-5 sm:min-h-[190px] sm:p-6 font-body text-white backdrop-blur-sm"
+        className="relative flex h-full min-h-[120px] flex-col overflow-hidden rounded-[15px] bg-slate-950/35 p-5 sm:min-h-[190px] sm:p-6 font-body text-white sm:backdrop-blur-sm"
       >
         <span
           className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"

@@ -34,9 +34,9 @@ export default async function Page({
   const data = getService(`commercial-cleaning/${sub}`);
   if (!data) notFound();
   const bgImages: Record<string, string> = {
-    "office-cleaning": "/svc/office-cleaning-bg.png",
+    "office-cleaning": "/svc/office-cleaning-bg.jpg",
     "education-healthcare-cleaning": "/service-healthcare.jpg",
-    "industrial-cleaning": "/service-industrial-briefing.png",
+    "industrial-cleaning": "/service-industrial-briefing.jpg",
   };
   const bgImage = bgImages[sub];
   return <ServicePage data={data} bgImage={bgImage} />;

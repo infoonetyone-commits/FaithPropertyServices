@@ -40,8 +40,8 @@ export default async function Page({
   if (!data) notFound();
   // Per-page background photos (others fall back to their hero image).
   const bgImages: Record<string, string> = {
-    "warehouse-cleaning": "/svc/warehouse-cleaning-hero.png", // same photo as its homepage tile
-    "home-domestic-cleaning-services": "/svc/home-domestic-bg.png",
+    "warehouse-cleaning": "/svc/warehouse-cleaning-new.jpg", // same photo as its homepage tile
+    "home-domestic-cleaning-services": "/svc/home-domestic-bg.jpg",
     "steam-cleaning": "/svc/steam-cleaning-bg.jpg",
     "strip-seal": "/svc/strip-seal-bg.jpg",
     "after-builders-cleaning": "/sp-afterbuilders.jpg", // same photo as its Services tile

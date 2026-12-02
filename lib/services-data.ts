@@ -20,7 +20,7 @@ export const services: ServiceData[] = [
     "slug": "warehouse-cleaning",
     "title": "Warehouse Cleaning",
     "intro": "Warehouse cleaning that keeps large-scale distribution and storage facilities safe, compliant, and running smoothly.",
-    "hero": "/svc/warehouse-cleaning-hero.png",
+    "hero": "/svc/warehouse-cleaning-new.jpg",
     "image1": "/svc/warehouse-cleaning-1.png",
     "image2": "/svc/warehouse-cleaning-2.png",
     "image1Side": "L",
